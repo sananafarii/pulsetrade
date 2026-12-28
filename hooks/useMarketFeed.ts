@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Candle, Coin, Trade } from "@/types/market";
-import { makeTrade, seedCandles, seedCoins, tickCoin, updateCandles } from "@/lib/mockFeed";
+import { makeTrade, seedCandles, seedCoins, tickCoin, TICK_MS, updateCandles } from "@/lib/mockFeed";
 
 export type FeedMode = "connecting" | "live" | "demo";
 
@@ -11,7 +11,7 @@ export type FeedMode = "connecting" | "live" | "demo";
  *
  * Tries Binance public miniTicker WebSocket (no API key). If it does not
  * deliver within 3s (blocked region, offline, firewall) it falls back to a
- * simulated random-walk feed so the demo never looks dead — blueprint §5.
+ * simulated random-walk feed so the demo never looks dead.
  */
 export function useMarketFeed(selectedSymbol: string, timeframe: string) {
   const [coins, setCoins] = useState<Coin[]>(() => seedCoins());
@@ -43,7 +43,7 @@ export function useMarketFeed(selectedSymbol: string, timeframe: string) {
         : selected.price * (1 + (Math.random() - 0.485) * 0.0032);
       setCandles((prev) => updateCandles(prev, price));
       setTrades((prev) => [makeTrade(price), ...prev].slice(0, 12));
-    }, 1000);
+    }, TICK_MS);
     return () => clearInterval(id);
   }, [selectedSymbol]);
 

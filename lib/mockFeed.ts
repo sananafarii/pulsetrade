@@ -11,7 +11,15 @@ export const SEED_COINS: Array<[string, string, number, number]> = [
   ["LINK", "Chainlink", 22.41, 3.37],
   ["AVAX", "Avalanche", 38.72, -1.24],
   ["DOT", "Polkadot", 7.14, 0.88],
+  ["NEAR", "NEAR Protocol", 5.24, 1.92],
 ];
+
+/** Feed tuning — Day 2: tick speed and per-coin volatility live here. */
+export const TICK_MS = 800;
+const VOLATILITY: Record<string, number> = {
+  BTC: 0.0011, ETH: 0.0014, SOL: 0.0022, DOGE: 0.0028, NEAR: 0.0024,
+};
+const DEFAULT_VOLATILITY = 0.0016;
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
@@ -30,7 +38,8 @@ export function seedCoins(): Coin[] {
 
 /** One random-walk tick for a coin. Volatility scales with price level. */
 export function tickCoin(coin: Coin): Coin {
-  const drift = rand(-0.0016, 0.0017);
+  const vol = VOLATILITY[coin.symbol] ?? DEFAULT_VOLATILITY;
+  const drift = rand(-vol, vol * 1.06);
   const price = Math.max(coin.price * (1 + drift), 0.0001);
   return {
     ...coin,
