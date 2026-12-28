@@ -63,33 +63,16 @@ types/
   market.ts         Coin, Candle, BookLevel, Trade, MockOrder
 ```
 
-Design tokens (from the blueprint): bg `#0B0E14`, surface `#121722`, border `#232B3D`,
+Design tokens: bg `#0B0E14`, surface `#121722`, border `#232B3D`,
 green `#16C784`, red `#EA3943`, accent gold `#F0B90B`. Inter for UI, JetBrains Mono for numbers.
 
-## Roadmap — Sana's next 14 days
+## Roadmap
 
-Already done by Muse (Day 0): project scaffold, layout, watchlist, simulated + Binance feed,
-canvas chart, order book, buy/sell math, mock orders, responsive shell, this README.
-
-- **Day 1 (Sana, start here):** Figma file `PulseTrade` — design system page with the tokens above,
-  desktop 1440 frame matching this dashboard, mobile 390 frame. Then run the app, click every coin,
-  place mock buy/sell orders, screenshot it, post Day 1 content.
-- **Day 2:** Read `hooks/useMarketFeed.ts` end to end; tweak tick speed/volatility; add a coin.
-- **Day 3:** Price flash polish + loading skeletons; verify Binance live mode (or document demo mode).
-- **Day 4:** Swap canvas chart for `lightweight-charts` (TradingView) behind the same props.
-- **Day 5:** Order book depth chart + recent-trades pause on hover.
-- **Day 6:** Buy/sell validation (insufficient balance, min amount) + Vitest tests for the math in `lib/`.
-- **Day 7:** Rest / catch-up + first demo video post.
-- **Day 8–9:** **Wallet connect with wagmi + viem + RainbowKit** (the #1 resume upgrade):
-  connect MetaMask, show address + ETH balance, handle pending/confirmed/failed states.
-  Replace the Topbar placeholder button.
-- **Day 10:** `/dashboard/[symbol]` route + coin search from URL; mobile polish at 390px.
-- **Day 11:** Portfolio page (mock balances, allocation donut, PnL cards), empty/error states everywhere.
-- **Day 12:** Landing page (`/` sells the template, dashboard moves to `/dashboard`) + deploy demo on Vercel.
-- **Day 13:** Sales setup — crypto checkout (USDT), license text, zip packaging.
-- **Day 14:** Launch posts (X, LinkedIn, Instagram, Reddit r/nextjs, Indie Hackers) + client DM script.
-
-Later: Solana Wallet Adapter, Playwright E2E, Storybook, price alerts, light theme, MA/EMA indicators.
+- TradingView Lightweight Charts integration
+- Wallet connect with wagmi + viem + RainbowKit
+- Portfolio page with allocation and PnL
+- Price alerts, MA/EMA indicators, light theme
+- Playwright E2E tests and Storybook
 
 ## Notes
 
