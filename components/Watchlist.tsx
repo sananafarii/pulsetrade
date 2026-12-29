@@ -34,10 +34,17 @@ export default function Watchlist({
           <button
             key={coin.symbol}
             onClick={() => onSelect(coin.symbol)}
-            className={`flex min-w-[180px] items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition lg:min-w-0 ${
+            className={`relative flex min-w-[180px] items-center justify-between gap-3 overflow-hidden rounded-lg px-3 py-2.5 text-left transition lg:min-w-0 ${
               coin.symbol === selected ? "bg-surface2 ring-1 ring-border" : "hover:bg-surface2"
-            } ${coin.direction === "up" ? "flash-up" : coin.direction === "down" ? "flash-down" : ""}`}
+            }`}
           >
+            <span
+              key={`${coin.price}-${coin.direction}`}
+              aria-hidden
+              className={`pointer-events-none absolute inset-0 ${
+                coin.direction === "up" ? "flash-up" : coin.direction === "down" ? "flash-down" : ""
+              }`}
+            />
             <span>
               <span className="block text-sm font-bold">{coin.symbol}</span>
               <span className="block text-xs text-muted">{coin.name}</span>

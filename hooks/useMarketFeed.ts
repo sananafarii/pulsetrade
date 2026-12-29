@@ -90,10 +90,16 @@ export function useMarketFeed(selectedSymbol: string, timeframe: string) {
         }
       };
       ws.onerror = () => {
-        if (!liveRef.current) setMode("demo");
+        if (!closed) {
+          liveRef.current = false;
+          setMode("demo");
+        }
       };
       ws.onclose = () => {
-        if (!liveRef.current && !closed) setMode("demo");
+        if (!closed) {
+          liveRef.current = false;
+          setMode("demo");
+        }
       };
     } catch {
       setMode("demo");

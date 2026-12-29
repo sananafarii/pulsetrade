@@ -6,6 +6,7 @@ import Watchlist from "@/components/Watchlist";
 import CandleChart from "@/components/CandleChart";
 import OrderBook from "@/components/OrderBook";
 import BuySellPanel from "@/components/BuySellPanel";
+import { ChartSkeleton, OrderBookSkeleton, WatchlistSkeleton } from "@/components/Skeleton";
 import { useMarketFeed } from "@/hooks/useMarketFeed";
 import { fmtPct, fmtPrice, fmtUsd } from "@/lib/format";
 import type { MockOrder } from "@/types/market";
@@ -50,16 +51,30 @@ export default function DashboardPage() {
       />
 
       <main className="grid gap-3 p-3 lg:grid-cols-[260px_minmax(0,1fr)_320px]">
-        <Watchlist coins={coins} selected={symbol} onSelect={setSymbol} />
+        {mode === "connecting" ? (
+          <WatchlistSkeleton />
+        ) : (
+          <Watchlist coins={coins} selected={symbol} onSelect={setSymbol} />
+        )}
 
         <div className="flex min-w-0 flex-col gap-3">
+          {mode === "connecting" ? (
+            <ChartSkeleton />
+          ) : (
           <section className="rounded-xl border border-border bg-surface p-4">
             <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2">
               <div>
                 <h1 className="text-lg font-bold">{selected.symbol} / USDT</h1>
                 <p className="text-xs text-muted">{selected.name} · Spot</p>
               </div>
-              <div className="font-mono text-2xl font-extrabold">{fmtPrice(selected.price)}</div>
+              <div
+                key={`${selected.price}-${selected.direction}`}
+                className={`rounded-md px-1 font-mono text-2xl font-extrabold ${
+                  selected.direction === "up" ? "flash-up" : selected.direction === "down" ? "flash-down" : ""
+                }`}
+              >
+                {fmtPrice(selected.price)}
+              </div>
               <span className={`font-mono text-sm ${selected.change24h >= 0 ? "text-up" : "text-down"}`}>
                 {fmtPct(selected.change24h)} (24h)
               </span>
@@ -86,6 +101,7 @@ export default function DashboardPage() {
             </div>
             <CandleChart candles={candles} />
           </section>
+          )}
 
           <section className="rounded-xl border border-border bg-surface p-4">
             <div className="mb-2 flex gap-2">
@@ -161,7 +177,11 @@ export default function DashboardPage() {
         </div>
 
         <aside className="flex flex-col gap-3">
-          <OrderBook mid={selected.price} symbol={selected.symbol} />
+          {mode === "connecting" ? (
+            <OrderBookSkeleton />
+          ) : (
+            <OrderBook mid={selected.price} symbol={selected.symbol} />
+          )}
           <BuySellPanel coin={selected} onOrder={handleOrder} />
         </aside>
       </main>
